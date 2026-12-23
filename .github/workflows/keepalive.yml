@@ -20,6 +20,8 @@ jobs:
         uses: actions/checkout@v5
         with:
           fetch-depth: 0
+          # 用 PAT 拉取/推送：默认的 GITHUB_TOKEN 无权向本仓库 push
+          token: ${{ secrets.GH_SYNC_TOKEN }}
 
       - name: Update activity marker
         run: |
@@ -34,7 +36,4 @@ jobs:
           fi
 
       - name: Push to master
-        env:
-          GH_TOKEN: ${{ secrets.GH_SYNC_TOKEN }}
-        run: |
-          git push https://x-access-token:${GH_TOKEN}@github.com/135ty/zaimanhua-auto-check-in.git HEAD:master
+        run: git push origin HEAD:master
