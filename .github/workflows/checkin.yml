@@ -13,7 +13,7 @@ jobs:
       actions: read
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Check if daily task already ran today
         id: precheck
@@ -37,7 +37,7 @@ jobs:
 
       - name: Setup Python
         if: steps.precheck.outputs.skip != 'true'
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.11'
 

@@ -1,0 +1,40 @@
+name: Keepalive
+
+# 防止 GitHub 因「公开仓库 60 天无活动」自动禁用所有定时工作流。
+# 官方规则：public 仓库连续 60 天没有仓库活动（提交等），所有 schedule 工作流会被自动禁用且不通知。
+# 每天向 master 推一次活动标记提交，刷新 60 天计时。
+
+on:
+  # 每天 11:17（GMT+8）执行一次
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Update activity marker
+        run: |
+          date -u +"%Y-%m-%dT%H:%M:%SZ" > .github/keepalive.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "actions@github.com"
+          git add .github/keepalive.txt
+          if git diff --staged --quiet; then
+            echo "内容未变化，跳过提交"
+          else
+            git commit -m "chore: keepalive $(date -u +%Y-%m-%d)"
+          fi
+
+      - name: Push to master
+        env:
+          GH_TOKEN: ${{ secrets.GH_SYNC_TOKEN }}
+        run: |
+          git push https://x-access-token:${GH_TOKEN}@github.com/135ty/zaimanhua-auto-check-in.git HEAD:master

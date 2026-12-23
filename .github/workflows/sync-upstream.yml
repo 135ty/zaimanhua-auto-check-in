@@ -13,7 +13,7 @@ jobs:
 
     steps:
       - name: Checkout fork master
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           repository: 135ty/zaimanhua-auto-check-in
           ref: master
