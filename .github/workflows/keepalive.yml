@@ -5,9 +5,9 @@ name: Keepalive
 # 每天向 master 推一次活动标记提交，刷新 60 天计时。
 
 on:
-  # 每天 11:17（GMT+8）执行一次
+  # 每周一 11:17（GMT+8）执行一次（60 天窗口内留足余量）
   schedule:
-    - cron: '17 3 * * *'
+    - cron: '17 3 * * 1'
   workflow_dispatch:
 
 jobs:
