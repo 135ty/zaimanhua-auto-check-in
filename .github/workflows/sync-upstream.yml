@@ -35,6 +35,12 @@ jobs:
             echo "::error::合并冲突，需要人工介入"
             exit 1
           }
+          # 清理已过期的季节性活动工作流（上游仓库仍会带回来）
+          git rm -q --ignore-unmatch .github/workflows/halloween.yml .github/workflows/national_day.yml || true
+          if ! git diff --staged --quiet; then
+            git commit -q -m "chore: 移除已过期的季节性活动工作流"
+            echo "已清理过期季节性工作流"
+          fi
           git push origin master
 
       - name: Notify on failure (serverchan)
