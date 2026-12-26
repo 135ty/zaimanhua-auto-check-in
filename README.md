@@ -22,11 +22,11 @@
 
 | 功能 | 对应工作流 | 说明 |
 |-----|-----------|------|
-| 万圣节活动抽奖 | Halloween Lottery | 自动完成分享/阅读/评论任务并抽奖 |
+| 圣诞节活动抽奖 | Christmas Lottery | 自动完成分享/阅读/评论任务并抽奖 |
 
-> 活动页面: https://activity.zaimanhua.com/halloween-2026/
+> 活动页面: https://activity.zaimanhua.com/christmas-lottery/
 >
-> 活动截止: 北京时间 2026-11-01 24:00
+> 活动截止: 北京时间 2026-12-27 24:00
 
 ## 配置 GitHub Secret
 
